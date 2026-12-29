@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenHub — Universal App Installer</title>
+  <link rel="stylesheet" href="Home.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- Dismissible Browser Folder Tip Banner -->
+  <div id="folder-banner" class="banner">
+    <div class="banner-content">
+      <span class="banner-icon">📁</span>
+      <p>
+        <strong>Tip for Batch Downloads:</strong> Enable <em>"Ask where to save each file before downloading"</em> in your browser settings so you can choose a custom folder on your PC.
+      </p>
+    </div>
+    <button id="close-banner" class="btn-icon" aria-label="Dismiss banner">✕</button>
+  </div>
+
+  <!-- Navbar / Header -->
+  <header class="navbar">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <h1>OpenHub</h1>
+      <span class="badge-gh">GitHub Pages Edition</span>
+    </div>
+
+    <div class="search-bar-container">
+      <select id="search-scope" aria-label="Search Scope">
+        <option value="all">All Categories</option>
+        <option value="Games">Games</option>
+        <option value="Video Editing">Video Editing</option>
+        <option value="Coding">Coding</option>
+        <option value="AI Tools">AI Tools</option>
+        <option value="Communication">Communication</option>
+      </select>
+      <select id="os-scope" aria-label="Operating System Scope">
+        <option value="all">All OS</option>
+        <option value="pacman">Arch (Pacman)</option>
+        <option value="deb">Debian (.deb)</option>
+        <option value="win">Windows</option>
+      </select>
+      <input type="text" id="search-input" placeholder="Search apps (e.g., VS Code, OBS, Ollama)..." />
+    </div>
+
+    <div class="nav-actions">
+      <button id="nav-unselect-all-btn" class="btn-secondary hidden">
+        Unselect All
+      </button>
+      <button id="open-queue-btn" class="btn-primary">
+        Queue (<span id="queue-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Category Pills -->
+    <nav class="categories" id="category-tabs">
+      <button class="tab active" data-cat="all">All Apps</button>
+      <button class="tab" data-cat="Games">🎮 Games</button>
+      <button class="tab" data-cat="Video Editing">🎬 Video Editing</button>
+      <button class="tab" data-cat="Coding">💻 Coding</button>
+      <button class="tab" data-cat="AI Tools">🤖 AI Tools</button>
+      <button class="tab" data-cat="Communication">💬 Communication</button>
+    </nav>
+
+    <!-- Apps Grid -->
+    <section id="apps-grid" class="apps-grid"></section>
+  </main>
+
+  <!-- Sticky Bottom Action Bar -->
+  <div id="sticky-bar" class="sticky-bar hidden">
+    <div class="sticky-info">
+      <span id="sticky-count">0 apps selected</span>
+      <button id="clear-selection-btn" class="btn-text">Unselect all</button>
+    </div>
+    <div class="sticky-actions">
+      <button id="open-drawer-btn" class="btn-primary">Review & Install →</button>
+    </div>
+  </div>
+
+  <!-- Queue Drawer Overlay -->
+  <div id="drawer-overlay" class="overlay hidden"></div>
+  <aside id="queue-drawer" class="drawer hidden">
+    <div class="drawer-header">
+      <h2>Install Queue</h2>
+      <div class="drawer-header-actions">
+        <button id="drawer-unselect-all-btn" class="btn-text">Unselect all</button>
+        <button id="close-drawer-btn" class="btn-icon">✕</button>
+      </div>
+    </div>
+
+    <!-- Platform Switcher -->
+    <div class="platform-tabs">
+      <button class="plat-tab active" data-plat="pacman">Arch (Pacman)</button>
+      <button class="plat-tab" data-plat="deb">Debian (.deb)</button>
+      <button class="plat-tab" data-plat="win">Windows</button>
+    </div>
+
+    <!-- Selected Apps List -->
+    <div id="queue-list" class="queue-list"></div>
+
+    <!-- Generated CLI Command -->
+    <div class="cli-box">
+      <div class="cli-header">
+        <span id="cli-label">One-Line Command</span>
+        <button id="copy-cli-btn" class="btn-small">Copy</button>
+      </div>
+      <pre><code id="cli-code">Select apps to generate install commands...</code></pre>
+    </div>
+
+    <div class="drawer-footer">
+      <button id="start-download-btn" class="btn-primary full-width">
+        ⬇ Download Selected Files One-by-One
+      </button>
+    </div>
+  </aside>
+
+  <!-- Pre-Download Instructions Modal -->
+  <div id="download-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Before Your Downloads Start</h3>
+      <p>To save all files into a single folder cleanly:</p>
+      <ul class="steps-list">
+        <li><strong>Chrome / Brave:</strong> Settings → Downloads → Toggle <em>"Ask where to save each file"</em></li>
+        <li><strong>Edge:</strong> Settings → Downloads → Toggle <em>"Ask me what to do with each download"</em></li>
+        <li><strong>Firefox:</strong> Settings → General → Downloads → <em>"Always ask you where to save files"</em></li>
+      </ul>
+      <p class="note">Files are downloaded directly from each app's official website/GitHub release (zero server storage used).</p>
+      <div class="modal-actions">
+        <button id="cancel-modal-btn" class="btn-secondary">Cancel</button>
+        <button id="confirm-download-btn" class="btn-primary">Start Sequential Download</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+</body>
+</html>
